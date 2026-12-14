@@ -87,6 +87,10 @@ The framing that macOS 27 "added a process that eats CPU" is incomplete. MenuBar
 
 ## The interaction condition — and what macOS 26 says / 交互条件与 macOS 26 的对照
 
+**2026-12-14 · #20 closed.** We could not reproduce the reported interaction load on MenuBarAgent. The setup details requested in August remain unavailable. We can reopen with fresh measurements and the affected configuration.
+
+**#20 已关闭**。本机未复现交互时 MenuBarAgent 的高负载，8 月询问的环境信息仍缺失。收到配置和新测量后可重开。本次关闭不代表 27.3 RC 已修复。
+
 Every measurement in this file before 2026-08-11 was taken on a **static, untouched** menu bar. The external report [#20](https://github.com/jizhi0v0/macos27-beta-issues/issues/20) says something different in its very title — *"when **interacting** with the top panel"* — and reports **MenuBarAgent 20–70%** plus **ControlCenter ~45%**. Those two conditions had never been compared, which is why the note below said #20 was "unexplained by anything observed here": **the condition it describes had simply never been measured.**
 
 Measured 2026-08-11 on beta5 `26A5406e` (M3 Max MBP), two back-to-back 60 s windows, cumulative `utime+stime` deltas:

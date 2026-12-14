@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| **Status** | 🟡 **Cause found, workaround and app-side fix verified.** The payment sheet refuses to authenticate while another window covers it, and that includes a fully transparent one. Read as **by design**: a transparent window over a payment UI is the classic clickjacking setup, so PassKit is right to refuse. Recorded so people who hit it can find the cause. |
+| **Status** | ⚫ **Closed 2026-12-14 · expected behavior.** Workaround and DuoPaste fix verified. 已关闭，遮挡保护符合预期，DuoPaste 端已修复。 The payment sheet refuses to authenticate while another window covers it, and that includes a fully transparent one. Read as **by design**: a transparent window over a payment UI is the classic clickjacking setup, so PassKit is right to refuse. Recorded so people who hit it can find the cause. |
 | **macOS** | 27.2 beta4 `26B5112a`; App Store 3.0. Not tested on other builds |
 | **Component** | Apple PassKit `PaymentAuthorizationUIExtension` (the App Store purchase sheet) ↔ any app that leaves a transparent window on screen. Here: DuoPaste's Space-preview panel |
 | **Hardware** | MacBook Pro `Mac15,11`, M3 Max, Touch ID |
