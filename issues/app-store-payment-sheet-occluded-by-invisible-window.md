@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| **Status** | ⚫ **Closed 2026-12-14 · expected behavior.** Workaround and DuoPaste fix verified. 已关闭，遮挡保护符合预期，DuoPaste 端已修复。 The payment sheet refuses to authenticate while another window covers it, and that includes a fully transparent one. Read as **by design**: a transparent window over a payment UI is the classic clickjacking setup, so PassKit is right to refuse. Recorded so people who hit it can find the cause. |
+| **Status** | ⚫ **Closed 2026-12-14.** Authentication worked again on my Mac after I changed how DuoPaste hides its preview panel. 我改了 DuoPaste 隐藏预览窗口的方式后，这台 Mac 上的验证恢复了正常。 |
 | **macOS** | 27.2 beta4 `26B5112a`; App Store 3.0. Not tested on other builds |
 | **Component** | Apple PassKit `PaymentAuthorizationUIExtension` (the App Store purchase sheet) ↔ any app that leaves a transparent window on screen. Here: DuoPaste's Space-preview panel |
 | **Hardware** | MacBook Pro `Mac15,11`, M3 Max, Touch ID |
@@ -72,7 +72,7 @@ WindowServer computes occlusion by window rectangles, not by pixels or alpha. Ap
 
 Not verified: whether PassKit's `Payment UI is occluded` comes from `NSWindow.occlusionState` or from a stricter overlap check of its own. The log only says it decided "occluded".
 
-Why refusing is right: a transparent window over a payment sheet is how clickjacking works. It can take the click, or make you click something other than what you see. DuoPaste's panel set `ignoresMouseEvents = true`, so it was harmless, but PassKit cannot tell a harmless overlay from a hostile one. What it could do better is the failure: it waits silently in `Inactive`, never says a window is in the way, and offers no password fallback.
+I suspect the occlusion check may help prevent clickjacking. I don’t know whether Apple intended it to cover this particular case. The DuoPaste panel ignored mouse events, and the sheet gave me no hint that another window was in the way.
 
 ## Evidence / 证据 (27.2 beta4 `26B5112a`, 2026-10-19)
 

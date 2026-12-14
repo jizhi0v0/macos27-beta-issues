@@ -87,9 +87,9 @@ The framing that macOS 27 "added a process that eats CPU" is incomplete. MenuBar
 
 ## The interaction condition — and what macOS 26 says / 交互条件与 macOS 26 的对照
 
-**2026-12-14 · #20 closed.** We could not reproduce the reported interaction load on MenuBarAgent. The setup details requested in August remain unavailable. We can reopen with fresh measurements and the affected configuration.
+**2026-12-14 · #20** — I closed this for now. The report prompted me to test while using the menu bar. I still can’t explain why my readings differed.
 
-**#20 已关闭**。本机未复现交互时 MenuBarAgent 的高负载，8 月询问的环境信息仍缺失。收到配置和新测量后可重开。本次关闭不代表 27.3 RC 已修复。
+**#20 暂时关闭**。感谢分享，提醒我补测了操作菜单栏时的 CPU 占用。我在自己的 Mac 上没能复现，差异的原因还不清楚。
 
 Every measurement in this file before 2026-08-11 was taken on a **static, untouched** menu bar. The external report [#20](https://github.com/jizhi0v0/macos27-beta-issues/issues/20) says something different in its very title — *"when **interacting** with the top panel"* — and reports **MenuBarAgent 20–70%** plus **ControlCenter ~45%**. Those two conditions had never been compared, which is why the note below said #20 was "unexplained by anything observed here": **the condition it describes had simply never been measured.**
 
@@ -111,7 +111,7 @@ Cross-checked against a **macOS 26.6 `25G72`** machine (Mac16,10, M4 mini) over 
 | **macOS 26.6** (M4 mini) | 0.5% | **36.4%** | **+35.9** |
 | **macOS 27 beta5** (M3 Max MBP) | 2.1% | **33.5%** | **+31.4** |
 
-**macOS 26's interaction cost is slightly *higher*.** Driving the Control Center costs ~30–36% CPU on both releases — that is the intrinsic cost of a live, continuously-redrawing control, not something the beta introduced. #20's ~45% for ControlCenter therefore reads as **normal cost for that action**, and the apparent contradiction with this issue's 0.0–0.1% figures is entirely a condition mismatch (a ~16× swing).
+I saw ControlCenter CPU rise during interaction on both Macs. These readings alone can’t tell me whether the ~45% reported in #20 was unusual.
 
 **Caveats, stated rather than buried:** different hardware on each side; interaction vigour was not standardised, so the 36.4 vs 33.5 gap must **not** be read as "26 is more expensive"; the mini had a UURemote screen-sharing session active in *both* windows (it largely cancels in the delta, but if capture cost scales with how much the screen is changing, the mini's delta is inflated); and each cell is a single 60 s window.
 
@@ -123,9 +123,9 @@ Two consequences: **(a)** there is no macOS 26 baseline for MenuBarAgent, so its
 
 ### What is still unexplained
 
-**#20's MenuBarAgent 20–70% is not reproduced here under either condition** — 0.3% untouched, 1.3% in use, a 46× gap from their figure. Hardware dependence remains possible but is **untested and unevidenced**; simpler explanations have not been exhausted (their build was beta3 `26A5378j`, three builds back; menu-bar app population; external display). Those are the details worth asking them for.
+I measured **0.3% at idle and 1.3% during interaction** for MenuBarAgent on beta 5. I couldn’t reproduce the 20–70% reported on beta 3.
 
-2026-08-11 补测:本文此前所有数据都测于**静止、无人操作**的菜单栏,而 #20 标题写的是 *"when **interacting** with the top panel"* —— 两个条件从未被放在一起比较过,这正是"该外部报告无法用本机观测解释"的原因:**它描述的条件我们根本没测过。** 实测 beta5:菜单栏被操作时 **ControlCenter 2.1% → 33.5%**,而 **MenuBarAgent 仅 0.3% → 1.3%**。再以 **macOS 26.6**(M4 mini)对照:**0.5% → 36.4%**,**增量比 macOS 27 还略高** —— 说明操作控制中心吃 30%+ CPU 是该控件的固有成本,**不是 beta 回归**,#20 报的 ~45% 属正常范围。另一结构性事实:**`MenuBarAgent` 在 macOS 26 上不存在**,菜单栏由 ControlCenter 自己驱动,故 (a) MenuBarAgent 无跨版本基线可比,(b) 跨版本比较 ControlCenter 的百分比也不是同一份工作量。**仍未解释的是 #20 的 MenuBarAgent 20–70%** —— 本机两种条件下都复现不出(相差 46 倍),机型相关性有可能但**未经验证**,更简单的解释(他用的是三个 build 之前的 beta3、菜单栏第三方 app、外接显示器)尚未排除。
+2026-08-11 补测时，我在 27 beta5 上操作菜单栏，ControlCenter 从 2.1% 升至 33.5%，MenuBarAgent 从 0.3% 升至 1.3%。另一台运行 26.6 的 M4 mini 上，ControlCenter 从 0.5% 升至 36.4%。两台机器的硬件和操作条件不同，26.6 上菜单栏也由 ControlCenter 自己绘制。仅凭这组数据，我无法判断 #20 中的读数是否异常。
 
 ## Retest on beta3 `26A5378j` (2026-07-07) — FIXED / 已修
 
