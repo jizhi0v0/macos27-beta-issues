@@ -6,7 +6,7 @@
 | **Status / 状态** | 🟡 Observed once on 2026-12-15. Restart cleared the spin through the next sampling cycle. Trigger unknown. / 单次实测，重启服务后下一轮统计未复发，触发条件未确定。 |
 | **macOS** | 27.3 RC `26C60`. Release `26C62` untested / 正式版未验证 |
 | **Component** | Apple PowerLog · PerfPowerServices · PowerlogLiteOperators |
-| **Apple Feedback** | FB________ |
+| **Apple Feedback** | [FB25990948](https://feedbackassistant.apple.com/feedback/25990948) |
 
 ## Symptom and timing / 症状与时间线
 
