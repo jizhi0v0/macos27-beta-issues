@@ -42,7 +42,7 @@ Do **not** classify from what the screen appeared to do. `usernoted`'s log separ
   | grep -c "appDeath for com.google.Chrome.framework.AlertNotificationService"
 ```
 
-**Root cause, established:** on macOS 27 `getDeliveredNotifications` returns an **empty array for ~7–24 ms after `add()`'s completion handler has already fired** (0 ms on 26.6; 32 trials per OS). Chromium kills its Alerts helper on exactly that answer. `usernoted` then relaunches the helper via LaunchServices on every click, and a Chromium helper cannot run standalone, so it dies in ~100 ms and the click is discarded.
+**Two stages.** In controlled tests on macOS 27, an immediate query could miss a newly added notification for ~7–24 ms. Chrome can exit on an empty result. A later click may then require a helper relaunch. The [December 14 analysis](chrome-notification-banner-frozen-unresponsive.md#2026-12-14-alerts-helper-startup-crash) found three helper startup crashes with an empty process type. A crash report alone cannot establish that a click reached `usernoted` or explain the original exit.
 
 **Reproducible without Chrome** — a two-bundle demo sharing none of its code hits the race 14/14.
 
