@@ -7,11 +7,14 @@
 
 | | |
 |---|---|
-| **Status** | 🔴 **not triggered by a deliberate 20-banner burst on 27.2 beta3 `26B5101f`, which still decides nothing** (2026-10-07) — 20 `osascript` banners in 60 s with the reporter moving the pointer and gesturing near them (the condition described for both captures): **no beachball** (reporter's observation). NotificationCenter averaged ~29% CPU while presenting, fell to **~0.9%** the moment the banners stopped and read 0.0% at T+32m; no `cpu_resource` report. There is no reproduction recipe, so this is not a period that provably would have triggered the spin on release — the bar for closing. See [`../baselines/27.2-beta3-26B5101f/`](../baselines/27.2-beta3-26B5101f/README.md). Prior: 🔴 **not caught on 27.2 beta2 `26B5091g`, which decides nothing** (2026-09-25) — no NotificationCenter `cpu_resource` report since the install, and **61.5 s** of total CPU over 2 h 05 m of uptime (**0.8%** average; 3.9% over one 120 s sample). release caught it once in 5.5 days; two hours cannot rule it in or out. See [`../baselines/27.2-beta2-26B5091g/`](../baselines/27.2-beta2-26B5091g/README.md). Prior: 🔴 **caught live on release `26A428`, same stack** (2026-09-16) — the OS wrote its own `cpu_resource` report (**97% CPU over 93 s**, heaviest stack `FocusBridge.invalidateKeyViewLoop()` → `updateDefaultKeyViewLoop()` → `KeyViewProxyCache.createOrUpdateProxyView(_:)`), and independently **100.2%** over a 120 s cumulative sample with **5,063 / 5,063** main-thread `sample` frames inside `FocusBridge.invalidateKeyViewLoop()`. Spun for **≥ 10 min 44 s** until a manual `killall`; no self-recovery in that interval. The banners presented around onset came from a HomeKit app and Claude, not the menu-bar app of the first capture — but the report's interval opens 0.24 s *before* the nearest `Presenting` record, so which banner (if any) set it off is not pinned. The reporter again describes a notification arriving with the pointer nearby; still not verifiable from logs. See [`baselines/release-26A428/`](../baselines/release-26A428/README.md). Prior: 🔴 **Open — not caught on beta8 `26A5425a`** (2026-09-03) — 0.0% CPU over both a 30 s and a 120 s sample. The spin is intermittent and has to be caught live, so **absence here is not evidence of a fix**. Prior: 🔴 **Open, not yet filed.** First captured with a live, symbolicated stuck stack on 2026-08-22. Caught by chance while investigating a live report of the spinning-wait-cursor ("beachball") symptom — this is the first time this investigation has had a CPU/stack signature for a notification-adjacent hang, rather than only `usernoted` log-line counts |
+| **Status** | ⚫ **Closed 2026-12-17** · macOS 27.3 (`26C62`). I haven’t seen Notification Center hang again. The last confirmed capture was on September 16. No OS fix confirmed. / 长期未复现，关闭追踪。近期没再遇到通知中心卡死。最后一次确认复现是 9 月 16 日。未确认系统已修复。 |
+| **History / 历史记录** | **not triggered by a deliberate 20-banner burst on 27.2 beta3 `26B5101f`, which still decides nothing** (2026-10-07) — 20 `osascript` banners in 60 s with the reporter moving the pointer and gesturing near them (the condition described for both captures): **no beachball** (reporter's observation). NotificationCenter averaged ~29% CPU while presenting, fell to **~0.9%** the moment the banners stopped and read 0.0% at T+32m; no `cpu_resource` report. There is no reproduction recipe, so this is not a period that provably would have triggered the spin on release — the bar for closing. See [`../baselines/27.2-beta3-26B5101f/`](../baselines/27.2-beta3-26B5101f/README.md). Prior: 🔴 **not caught on 27.2 beta2 `26B5091g`, which decides nothing** (2026-09-25) — no NotificationCenter `cpu_resource` report since the install, and **61.5 s** of total CPU over 2 h 05 m of uptime (**0.8%** average; 3.9% over one 120 s sample). release caught it once in 5.5 days; two hours cannot rule it in or out. See [`../baselines/27.2-beta2-26B5091g/`](../baselines/27.2-beta2-26B5091g/README.md). Prior: 🔴 **caught live on release `26A428`, same stack** (2026-09-16) — the OS wrote its own `cpu_resource` report (**97% CPU over 93 s**, heaviest stack `FocusBridge.invalidateKeyViewLoop()` → `updateDefaultKeyViewLoop()` → `KeyViewProxyCache.createOrUpdateProxyView(_:)`), and independently **100.2%** over a 120 s cumulative sample with **5,063 / 5,063** main-thread `sample` frames inside `FocusBridge.invalidateKeyViewLoop()`. Spun for **≥ 10 min 44 s** until a manual `killall`; no self-recovery in that interval. The banners presented around onset came from a HomeKit app and Claude, not the menu-bar app of the first capture — but the report's interval opens 0.24 s *before* the nearest `Presenting` record, so which banner (if any) set it off is not pinned. The reporter again describes a notification arriving with the pointer nearby; still not verifiable from logs. See [`baselines/release-26A428/`](../baselines/release-26A428/README.md). Prior: 🔴 **Open — not caught on beta8 `26A5425a`** (2026-09-03) — 0.0% CPU over both a 30 s and a 120 s sample. The spin is intermittent and has to be caught live, so **absence here is not evidence of a fix**. Prior: 🔴 **Open, not yet filed.** First captured with a live, symbolicated stuck stack on 2026-08-22. Caught by chance while investigating a live report of the spinning-wait-cursor ("beachball") symptom — this is the first time this investigation has had a CPU/stack signature for a notification-adjacent hang, rather than only `usernoted` log-line counts |
 | **macOS** | 27.0 beta6 `26A5416b` |
-| **Component** | Apple `NotificationCenter.app` (`com.apple.notificationcenterui` 1.0, build `1674.0.7.0.400`) — AppKit/SwiftUI interop, specifically `SwiftUI`'s `FocusBridge` / `KeyViewProxyCache` |
+| **Component** | Apple `NotificationCenter.app` (`org.example.app3` 1.0, build `1674.0.7.0.400`) — AppKit/SwiftUI interop, specifically `SwiftUI`'s `FocusBridge` / `KeyViewProxyCache` |
 | **Hardware** | MacBook Pro `Mac15,11`, M3 Max |
 | **Report** | not yet filed — no reproduction recipe exists, this is a single capture |
+
+> Bundle IDs below use synthetic values. / 文中的 Bundle ID 已替换为示例值。
 
 ## Symptom / 症状
 
@@ -29,7 +32,7 @@ Both existing notification issues are characterized entirely from `usernoted`'s 
 
 | time | event |
 |---|---|
-| 16:32:02.325857 | `usernoted` logs `Presenting <NotificationRecord app:"com.jizhi0v0.claude-usage.menubar" ident:"3F1F-52B8" … category:"CLAUDE_SESSION"> as banner` — this is the notification the reporter says was mid-animation when the mouse gesture happened |
+| 16:32:02.325857 | `usernoted` logs `Presenting <NotificationRecord app:"org.example.app4" ident:"REDACTED" … category:"CLAUDE_SESSION"> as banner` — this is the notification the reporter says was mid-animation when the mouse gesture happened |
 | 16:32:23 | first `sample NotificationCenter 3` (pid 95926): **1798/1798** samples in one identical stuck stack |
 | 16:34:13 | second `sample`, 90 s later: **same stack**, still ~99% CPU — proves a sustained loop, not a coincidence of sampling the same code path twice |
 | 16:35:27 – 16:50:24 | unattended poll, every 5 s: **NotificationCenter 98–101% CPU at every single sample**, WindowServer fluctuating 24–99% alongside it (compositing cost of the churn, not itself stuck — see below); recovery threshold (<15%) never hit before the poll's 15-minute cap expired |
@@ -154,8 +157,8 @@ a quiet sample.
 **What this capture adds to the open questions.**
 
 - *Q2, does any banner trigger it?* The `Presenting` records nearest onset were
-  `com.lumiunited.pre.homekit` (18:11:57, 18:14:20.092) and `com.anthropic.claudefordesktop` (18:14:45),
-  with `com.nssurge.surge-mac` at 18:11:02 — none of them the `CLAUDE_SESSION` menu-bar banner of the
+  `org.example.app5` (18:11:57, 18:14:20.092) and `org.example.app1` (18:14:45),
+  with `org.example.app6` at 18:11:02 — none of them the `CLAUDE_SESSION` menu-bar banner of the
   first capture. That weakens an app- or category-specific trigger, **but only if one of these banners
   was the trigger**, and this capture cannot show that: the OS report's interval opens at 18:14:19.849,
   0.24 s *before* the 18:14:20.092 record. The report's start is where the over-limit interval begins,
@@ -215,7 +218,7 @@ osascript -e 'display notification "#29 beachball test — banner N of 20"
               with title "Notification test N/20" subtitle "<HH:MM:SS>"'
 ```
 
-(each reached `usernoted` as `com.apple.ScriptEditor2`), while the reporter moved the pointer and
+(each reached `usernoted` as `org.example.app2`), while the reporter moved the pointer and
 made trackpad gestures near where the banners present — the condition described for both earlier
 captures. Raw: [`notification-burst.txt`](../baselines/27.2-beta3-26B5101f/notification-burst.txt).
 

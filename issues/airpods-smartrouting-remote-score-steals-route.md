@@ -5,12 +5,15 @@
 
 | | |
 |---|---|
-| **Status** | 🔴 Open · **workaround found: case → close → open** (a Bluetooth-menu reconnect is *not* enough) · reproduced repeatedly on 2026-08-19 · **attributed to iOS 27 beta6 on the paired iPhone, not to macOS** — the reporter first saw it after upgrading the *phone*, while the Mac was still on macOS 27 beta5 `26A5406e` |
+| **Status** | ⚫ **Closed 2026-12-17** · macOS 27.3 (`26C62`). I haven’t seen the issue recur where connected AirPods are missing from the audio output list. No OS fix confirmed. / 长期未复现，关闭追踪。近期没再遇到 AirPods 已连接却不出现在音频输出列表的情况。未确认系统已修复。 |
+| **History / 历史记录** | **workaround found: case → close → open** (a Bluetooth-menu reconnect is *not* enough) · reproduced repeatedly on 2026-08-19 · **attributed to iOS 27 beta6 on the paired iPhone, not to macOS** — the reporter first saw it after upgrading the *phone*, while the Mac was still on macOS 27 beta5 `26A5406e` |
 | **macOS** | observed on 27.0 beta5 `26A5406e` and beta6 `26A5416b` — the Mac side is a bystander |
 | **iOS** | 27.0 beta6 on the paired iPhone (the device reporting `Remote 801`) |
 | **Component** | Apple `audioaccessoryd` / `BTSmartRoutingDaemon` (AirPods automatic device switching) |
-| **Hardware** | AirPods `C4:B3:49:AA:E7:97`, Product ID `0x2019`, firmware `9A336b`; `Mac15,11` M3 Max |
+| **Hardware** | AirPods `[redacted]`, Product ID `0x2019`, firmware `9A336b`; `Mac15,11` M3 Max |
 | **Reporter** | [@jizhi0v0](https://github.com/jizhi0v0) |
+
+> Bundle IDs below use synthetic values. / 文中的 Bundle ID 已替换为示例值。
 
 ## Symptom / 症状
 
@@ -26,12 +29,12 @@ AirPods 无法留在 Mac 上。从 iPhone 交还音频时它们根本不过来;�
 `audioaccessoryd`'s `BTSmartRoutingDaemon` prints its arbitration state every ~3 seconds:
 
 ```
-16:41:31.308  Smart Routing device C4:B3:49:AA:E7:97 inEarStatus yes
+16:41:31.308  Smart Routing device [redacted] inEarStatus yes
 16:41:31.308  AudioStateSnapshot: BtState PoweredOn Route Speaker
-              App com.spotify.client, Score 301, Remote 801 NumofApp 1
-16:41:34.308  Smart Routing device C4:B3:49:AA:E7:97 inEarStatus yes
+              App org.example.app1, Score 301, Remote 801 NumofApp 1
+16:41:34.308  Smart Routing device [redacted] inEarStatus yes
 16:41:34.308  AudioStateSnapshot: BtState PoweredOn Route Speaker
-              App com.spotify.client, Score 301, Remote 801 NumofApp 1
+              App org.example.app1, Score 301, Remote 801 NumofApp 1
 ```
 
 Three facts hold simultaneously in every one of these snapshots:
@@ -211,7 +214,7 @@ or retrospectively, `/usr/bin/log show --last 15m --predicate 'process == "audio
 
 ## Relationship to [#21](apple-controlcenter-volume-rmw-race.md) / 与 #21 的关系
 
-The same AirPods address `C4:B3:49:AA:E7:97` appears in #21's own capture logs
+The same AirPods address `[redacted]` appears in #21's own capture logs
 (`BIND device 155 uid=C4-B3-49-AA-E7-97:output`), recorded there before anyone identified it as
 this headset. #21's volume runaway was captured during a window with heavy SmartRouting churn
 (1,230–1,634 lines/min against 182–658 in a quiet comparison). **That is a correlation, not a

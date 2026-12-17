@@ -7,11 +7,14 @@
 
 | | |
 |---|---|
-| **Status** | 🔴 **Real and reproduced repeatedly, mechanism unknown.** Split out of [#26](chrome-notification-banner-frozen-unresponsive.md) on 2026-08-12 because it is a *different* failure from the one filed there. Not app-specific: seen on Apple's own **Reminders** and on Chrome web-push notifications. **No trigger has been isolated — four hypotheses were tested and falsified**, and it cannot be produced on demand |
+| **Status** | ⚫ **Closed 2026-12-17** · macOS 27.3 (`26C62`). I haven’t seen a banner ignore clicks and swipes while the close button still works. This is separate from #26. No OS fix confirmed. / 长期未复现，关闭追踪。近期没再遇到横幅点击和滑动失效、只有关闭按钮可用的情况。#26 单独追踪。未确认系统已修复。 |
+| **History / 历史记录** | **Real and reproduced repeatedly, mechanism unknown.** Split out of [#26](chrome-notification-banner-frozen-unresponsive.md) on 2026-08-12 because it is a *different* failure from the one filed there. Not app-specific: seen on Apple's own **Reminders** and on Chrome web-push notifications. **No trigger has been isolated — four hypotheses were tested and falsified**, and it cannot be produced on demand |
 | **macOS** | 27.0 beta5 `26A5406e`; the original sighting was on beta4 `26A5388g`. macOS 26.6 `25G72` not tested for this variant |
 | **Component** | Apple — notification banner interaction, upstream of `usernoted` |
 | **Hardware** | MacBook Pro `Mac15,11`, M3 Max |
 | **Report** | not filed — there is no reproduction procedure to give Apple yet |
+
+> Bundle IDs below use synthetic values. / 文中的 Bundle ID 已替换为示例值。
 
 ## Symptom / 症状
 
@@ -55,7 +58,7 @@ So events do reach the banner and the banner does talk to `usernoted`. What fail
 
 **The notification is live in the store while inert.** `delivered = 1`, `displayed = 1`, record present — the system still considers it outstanding.
 
-**Cross-over on a single notification.** The same Reminders alert: **0 of 5** clicks reached `usernoted` while shown as a banner; minutes later, as a row in Notification Center, **1 of 1** reached it and launched the app in **13 ms** (`Received response` → `Search for url to launching com.apple.reminders` → `Launching`).
+**Cross-over on a single notification.** The same Reminders alert: **0 of 5** clicks reached `usernoted` while shown as a banner; minutes later, as a row in Notification Center, **1 of 1** reached it and launched the app in **13 ms** (`Received response` → `Search for url to launching org.example.app1` → `Launching`).
 
 ## What was tested and falsified / 已证伪的假设
 
