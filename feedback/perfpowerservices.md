@@ -1,4 +1,4 @@
-Filed 2026-12-15 as [FB25990948](https://feedbackassistant.apple.com/feedback/25990948) · macOS → System Slow / Unresponsive · No attachments.
+Filed 2026-12-15 as [FB25990948](https://feedbackassistant.apple.com/feedback/25990948) · macOS → System Slow / Unresponsive · No attachments on initial submission.
 
 # Title
 
@@ -29,3 +29,13 @@ The read should succeed or the sampling pass should end after bounded retries. P
 ## Recovery
 
 After SIGTERM and automatic relaunch by launchd, both components received the next periodic notification. CPU returned to idle with 17.98 CPU seconds accumulated over 31 minutes 10 seconds. The workload had changed, so this does not isolate the trigger. No post-restart syscall trace was taken. The final 26C62 build has not been tested.
+
+## Follow-up submitted 2026-12-17 · FB25990948
+
+Attachment: `FB25990948-followup.zip` (timeline, per-queue counts and sanitized CSV). The raw sysdiagnose was not submitted.
+
+Reproduced on macOS 27.3 release (26C62) on Dec 17, 2026. The same PerfPowerServices instance was still at 132.8% CPU more than two hours after the 14:02 SBC notification. A 10-second sample showed both PLCoalitionAgent and PLPerformanceAgent in PLProcessMetricsForIdleBand for 1,207 of 1,207 samples each.
+
+A separate 51.104 ms ktrace window captured 146,070 complete memorystatus_control calls. All 73,035 size queries returned 22,776 bytes. All 73,035 non-null-buffer reads failed with EINVAL. The supplied buffer length was not visible in the trace. The trigger remains unknown. After SIGTERM, the replacement process showed 0% CPU at 19 seconds; longer-term recovery is unverified.
+
+The attached ZIP contains a timeline, per-queue counts and a sanitized CSV of all paired calls. Please investigate the repeated read failure and consider bounding retries so both queues can resume work.
