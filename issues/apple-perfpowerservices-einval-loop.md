@@ -1,6 +1,8 @@
 # PerfPowerServices high CPU — PowerLog retries memorystatus_control after EINVAL
 # PerfPowerServices 持续高占用，PowerLog 读取进程列表失败后反复重试
 
+> 🔗 **Track / 关注此问题:** [#37 — watch & discuss on GitHub](https://github.com/jizhi0v0/macos27-beta-issues/issues/37)
+
 | | |
 |---|---|
 | **Status / 状态** | 🟡 Recurred on the release build. Trigger unknown. / 正式版再次复现，触发条件未知。 |
